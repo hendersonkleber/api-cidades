@@ -3,9 +3,16 @@ package br.com.hendersonkleber.api_cidades.controller;
 import br.com.hendersonkleber.api_cidades.dto.CidadeDTO;
 import br.com.hendersonkleber.api_cidades.dto.PaginacaoDTO;
 import br.com.hendersonkleber.api_cidades.service.CidadeService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,6 +20,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/cidades")
+@Tag(name= "Cidades", description = "Endpoints para gerenciar cidades")
 public class CidadeController {
     private final CidadeService cidadeService;
 
@@ -21,6 +29,27 @@ public class CidadeController {
     }
 
     @GetMapping
+    @Operation(
+            summary = "Obter cidades paginado",
+            description = "Obter cidades paginado",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "success",
+                            content = {
+                                    @Content(
+                                            mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                            schema = @Schema(implementation = PaginacaoDTO.class)
+                                    )
+                            }
+                    ),
+                    @ApiResponse(responseCode = "400", description = "Bad request"),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
+                    @ApiResponse(responseCode = "403", description = "Forbidden"),
+                    @ApiResponse(responseCode = "404", description = "Not found"),
+                    @ApiResponse(responseCode = "500", description = "Internal server error")
+            }
+    )
     public ResponseEntity<PaginacaoDTO<CidadeDTO>> obterPaginado(
             @RequestParam(defaultValue = "0") @PositiveOrZero int pagina,
             @RequestParam(defaultValue = "10") @Positive @Max(100) int limite
@@ -31,6 +60,27 @@ public class CidadeController {
     }
 
     @GetMapping("/{id}")
+    @Operation(
+            summary = "Obter cidade por ID",
+            description = "Obter cidade por ID",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "success",
+                            content = {
+                                    @Content(
+                                            mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                            schema = @Schema(implementation = CidadeDTO.class)
+                                    )
+                            }
+                    ),
+                    @ApiResponse(responseCode = "400", description = "Bad request"),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
+                    @ApiResponse(responseCode = "403", description = "Forbidden"),
+                    @ApiResponse(responseCode = "404", description = "Not found"),
+                    @ApiResponse(responseCode = "500", description = "Internal server error")
+            }
+    )
     public ResponseEntity<CidadeDTO> obterPorId(
             @PathVariable @Positive @NotNull Long id
     ) {
@@ -40,6 +90,27 @@ public class CidadeController {
     }
 
     @GetMapping("/pesquisar/{pesquisa}")
+    @Operation(
+            summary = "Pesquisar cidade por um termo",
+            description = "Pesquisar cidade por um termo",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "success",
+                            content = {
+                                    @Content(
+                                            mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                            array = @ArraySchema(schema = @Schema(implementation = CidadeDTO.class))
+                                    )
+                            }
+                    ),
+                    @ApiResponse(responseCode = "400", description = "Bad request"),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
+                    @ApiResponse(responseCode = "403", description = "Forbidden"),
+                    @ApiResponse(responseCode = "404", description = "Not found"),
+                    @ApiResponse(responseCode = "500", description = "Internal server error")
+            }
+    )
     public ResponseEntity<List<CidadeDTO>> pesquisar(
             @PathVariable @NotNull @NotBlank String pesquisa
     ) {
@@ -49,6 +120,27 @@ public class CidadeController {
     }
 
     @PostMapping
+    @Operation(
+            summary = "Inserir uma cidade",
+            description = "Inserir uma cidade",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "success",
+                            content = {
+                                    @Content(
+                                            mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                            schema = @Schema(implementation = CidadeDTO.class)
+                                    )
+                            }
+                    ),
+                    @ApiResponse(responseCode = "400", description = "Bad request"),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
+                    @ApiResponse(responseCode = "403", description = "Forbidden"),
+                    @ApiResponse(responseCode = "404", description = "Not found"),
+                    @ApiResponse(responseCode = "500", description = "Internal server error")
+            }
+    )
     public ResponseEntity<CidadeDTO> inserir(@RequestBody @Valid CidadeDTO body) {
         var response = this.cidadeService.inserirOuAtualizar(body);
 
@@ -56,6 +148,27 @@ public class CidadeController {
     }
 
     @PutMapping
+    @Operation(
+            summary = "Atualizar uma cidade",
+            description = "Atualizar uma cidade",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "success",
+                            content = {
+                                    @Content(
+                                            mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                            schema = @Schema(implementation = CidadeDTO.class)
+                                    )
+                            }
+                    ),
+                    @ApiResponse(responseCode = "400", description = "Bad request"),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
+                    @ApiResponse(responseCode = "403", description = "Forbidden"),
+                    @ApiResponse(responseCode = "404", description = "Not found"),
+                    @ApiResponse(responseCode = "500", description = "Internal server error")
+            }
+    )
     public ResponseEntity<CidadeDTO> atualizar(@RequestBody @Valid CidadeDTO body) {
         var response = this.cidadeService.inserirOuAtualizar(body);
 
@@ -63,6 +176,18 @@ public class CidadeController {
     }
 
     @DeleteMapping("/{id}")
+    @Operation(
+            summary = "Remover uma cidade por ID",
+            description = "Remover uma cidade por ID",
+            responses = {
+                    @ApiResponse(responseCode = "204", description = "No content", content = @Content),
+                    @ApiResponse(responseCode = "400", description = "Bad request"),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
+                    @ApiResponse(responseCode = "403", description = "Forbidden"),
+                    @ApiResponse(responseCode = "404", description = "Not found"),
+                    @ApiResponse(responseCode = "500", description = "Internal server error")
+            }
+    )
     public ResponseEntity<Void> remover(@PathVariable @Positive @NotNull Long id) {
         this.cidadeService.remover(id);
 
