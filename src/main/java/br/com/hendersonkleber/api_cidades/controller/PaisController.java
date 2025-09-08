@@ -1,5 +1,6 @@
 package br.com.hendersonkleber.api_cidades.controller;
 
+import br.com.hendersonkleber.api_cidades.dto.ExceptionDTO;
 import br.com.hendersonkleber.api_cidades.dto.PaginacaoDTO;
 import br.com.hendersonkleber.api_cidades.dto.PaisDTO;
 import br.com.hendersonkleber.api_cidades.service.PaisService;
@@ -20,7 +21,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/paises")
-@Tag(name= "Paises", description = "Endpoints para gerenciar paises")
+@Tag(name = "Paises", description = "Endpoints para gerenciar paises")
 public class PaisController {
 
     private final PaisService paisService;
@@ -44,11 +45,41 @@ public class PaisController {
                                     )
                             }
                     ),
-                    @ApiResponse(responseCode = "400", description = "Bad request"),
-                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
-                    @ApiResponse(responseCode = "403", description = "Forbidden"),
-                    @ApiResponse(responseCode = "404", description = "Not found"),
-                    @ApiResponse(responseCode = "500", description = "Internal server error")
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "Bad request",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "401",
+                            description = "Unauthorized",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "Forbidden",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "Not found",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Internal server error",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
             }
     )
     public ResponseEntity<PaginacaoDTO<PaisDTO>> obterPaginado(
@@ -75,11 +106,41 @@ public class PaisController {
                                     )
                             }
                     ),
-                    @ApiResponse(responseCode = "400", description = "Bad request"),
-                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
-                    @ApiResponse(responseCode = "403", description = "Forbidden"),
-                    @ApiResponse(responseCode = "404", description = "Not found"),
-                    @ApiResponse(responseCode = "500", description = "Internal server error")
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "Bad request",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "401",
+                            description = "Unauthorized",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "Forbidden",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "Not found",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Internal server error",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
             }
     )
     public ResponseEntity<PaisDTO> obterPorId(
@@ -105,11 +166,41 @@ public class PaisController {
                                     )
                             }
                     ),
-                    @ApiResponse(responseCode = "400", description = "Bad request"),
-                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
-                    @ApiResponse(responseCode = "403", description = "Forbidden"),
-                    @ApiResponse(responseCode = "404", description = "Not found"),
-                    @ApiResponse(responseCode = "500", description = "Internal server error")
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "Bad request",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "401",
+                            description = "Unauthorized",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "Forbidden",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "Not found",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Internal server error",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
             }
     )
     public ResponseEntity<List<PaisDTO>> pesquisar(
@@ -135,11 +226,41 @@ public class PaisController {
                                     )
                             }
                     ),
-                    @ApiResponse(responseCode = "400", description = "Bad request"),
-                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
-                    @ApiResponse(responseCode = "403", description = "Forbidden"),
-                    @ApiResponse(responseCode = "404", description = "Not found"),
-                    @ApiResponse(responseCode = "500", description = "Internal server error")
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "Bad request",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "401",
+                            description = "Unauthorized",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "Forbidden",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "Not found",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Internal server error",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
             }
     )
     public ResponseEntity<PaisDTO> inserir(@RequestBody @Valid PaisDTO body) {
@@ -163,11 +284,41 @@ public class PaisController {
                                     )
                             }
                     ),
-                    @ApiResponse(responseCode = "400", description = "Bad request"),
-                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
-                    @ApiResponse(responseCode = "403", description = "Forbidden"),
-                    @ApiResponse(responseCode = "404", description = "Not found"),
-                    @ApiResponse(responseCode = "500", description = "Internal server error")
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "Bad request",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "401",
+                            description = "Unauthorized",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "Forbidden",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "Not found",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Internal server error",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
             }
     )
     public ResponseEntity<PaisDTO> atualizar(@RequestBody @Valid PaisDTO body) {
@@ -182,11 +333,41 @@ public class PaisController {
             description = "Remover um país por ID",
             responses = {
                     @ApiResponse(responseCode = "204", description = "no content", content = @Content),
-                    @ApiResponse(responseCode = "400", description = "Bad request"),
-                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
-                    @ApiResponse(responseCode = "403", description = "Forbidden"),
-                    @ApiResponse(responseCode = "404", description = "Not found"),
-                    @ApiResponse(responseCode = "500", description = "Internal server error")
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "Bad request",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "401",
+                            description = "Unauthorized",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "403",
+                            description = "Forbidden",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "Not found",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
+                    @ApiResponse(
+                            responseCode = "500",
+                            description = "Internal server error",
+                            content = {
+                                    @Content(schema = @Schema(implementation = ExceptionDTO.class))
+                            }
+                    ),
             }
     )
     public ResponseEntity<Void> remover(@PathVariable @Positive @NotNull Long id) {
