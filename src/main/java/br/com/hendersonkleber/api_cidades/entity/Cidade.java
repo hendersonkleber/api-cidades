@@ -35,12 +35,12 @@ public class Cidade {
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "pais_id")
-    private Pais pais;
+    private br.com.hendersonkleber.api_cidades.entity.Pais pais;
 
     public Cidade() {
     }
 
-    public Cidade(Long id, LocalDateTime criadoEm, LocalDateTime atualizadoEm, String nome, String uf, String ibge, String tom, Pais pais) {
+    public Cidade(Long id, LocalDateTime criadoEm, LocalDateTime atualizadoEm, String nome, String uf, String ibge, String tom, br.com.hendersonkleber.api_cidades.entity.Pais pais) {
         this.id = id;
         this.criadoEm = criadoEm;
         this.atualizadoEm = atualizadoEm;
@@ -107,11 +107,11 @@ public class Cidade {
         this.tom = tom;
     }
 
-    public Pais getPais() {
+    public br.com.hendersonkleber.api_cidades.entity.Pais getPais() {
         return pais;
     }
 
-    public void setPais(Pais pais) {
+    public void setPais(br.com.hendersonkleber.api_cidades.entity.Pais pais) {
         this.pais = pais;
     }
 }

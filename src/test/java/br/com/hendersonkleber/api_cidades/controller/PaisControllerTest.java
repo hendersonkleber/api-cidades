@@ -1,6 +1,6 @@
 package br.com.hendersonkleber.api_cidades.controller;
 
-import br.com.hendersonkleber.api_cidades.factory.PaisResponseFactory;
+import br.com.hendersonkleber.api_cidades.factory.PaisPaginacaoResponseFactory;
 import br.com.hendersonkleber.api_cidades.service.PaisService;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -24,7 +24,7 @@ class PaisControllerTest {
     PaisService paisService;
 
     @InjectMocks
-    PaisController paisController;
+    br.com.hendersonkleber.api_cidades.controller.PaisController paisController;
 
     @Captor
     ArgumentCaptor<Integer> paginaCaptor;
@@ -53,7 +53,7 @@ class PaisControllerTest {
             int pagina = 0;
             int limite = 10;
 
-            doReturn(PaisResponseFactory.buildWithOneItem()).when(paisService).obterPaginado(paginaCaptor.capture(), limiteCaptor.capture());
+            doReturn(PaisPaginacaoResponseFactory.buildWithOneItem()).when(paisService).obterPaginado(paginaCaptor.capture(), limiteCaptor.capture());
 
             // segunda etapa - ACT - executar o metodo a ser testado
             var response = paisController.obterPaginado(pagina, limite);
@@ -69,7 +69,7 @@ class PaisControllerTest {
             int pagina = 0;
             int limite = 10;
 
-            var paginacao = PaisResponseFactory.buildWithOneItem();
+            var paginacao = PaisPaginacaoResponseFactory.buildWithOneItem();
 
             doReturn(paginacao).when(paisService).obterPaginado(anyInt(), anyInt());
 
